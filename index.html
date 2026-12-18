@@ -1,0 +1,157 @@
+<!doctype html>
+<html lang="en">
+  <head>
+    <meta charset="UTF-8" />
+    <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+    <link rel="stylesheet" href="styles.css" />
+    <link rel="icon" type="image/svg+xml" href="./images/kings-crown.svg" />
+    <script src="index.js" defer type="module"></script>
+    <title>Kingdom Manager</title>
+  </head>
+  <body>
+    <div class="container">
+      <header class="header">
+        <img
+          src="./images/kings-crown.svg"
+          alt="kings crown"
+          width="33"
+          height="33"
+          class="header-img"
+        />
+        <h1 class="header-title">Kingdom Manager</h1>
+      </header>
+      <nav class="nav-tabs">
+        <button class="nav-btn active" data-href="current-week">
+          <img src="./images/calendar.svg" alt="" width="20" height="20" />
+          Current Week
+        </button>
+        <button class="nav-btn" data-href="active-titles">
+          <img src="./images/shield.svg" alt="" width="20" height="20" />
+          Active Titles
+        </button>
+        <button class="nav-btn" data-href="players-priority">
+          <img src="./images/kings-crown.svg" alt="" width="20" height="20" />
+          Earl+ Waitlist
+        </button>
+        <button class="nav-btn" data-href="alliance-rotation">
+          <img src="./images/rotation.svg" alt="" width="20" height="20" />
+          Alliance Rotation
+        </button>
+      </nav>
+
+      <!-- TAB 1: CURRENT WEEK -->
+      <div id="week" class="tab-content active">
+        <div class="section-top">
+          <h2>📅 Current Week Schedule & Nominations</h2>
+        </div>
+        <div class="table-wrapper">
+          <table>
+            <thead>
+              <tr>
+                <th>Date / Window</th>
+                <th>Event Name</th>
+                <th>Category</th>
+                <th>Nominated Candidate(s) / Winner</th>
+                <th>Status</th>
+              </tr>
+            </thead>
+            <tbody id="eventsBody"></tbody>
+          </table>
+        </div>
+      </div>
+      <!-- TAB 2: ACTIVE TITLES -->
+      <div id="titles" class="tab-content">
+        <div class="section-top">
+          <h2>🛡️ Active Titles & Player History</h2>
+          <input
+            type="text"
+            class="search-bar"
+            placeholder="🔍 Filter by nick or alliance..."
+            id="titlesSearch"
+          />
+        </div>
+        <div class="table-wrapper">
+          <table id="titlesTable">
+            <thead>
+              <tr>
+                <th>Player Name</th>
+                <th>Alliance</th>
+                <th>Current / Last Title</th>
+                <th>Won In Event</th>
+                <th>Date Activated</th>
+                <th>Expiration (+30d)</th>
+                <th>Total Wins</th>
+                <th>Eligible for New?</th>
+              </tr>
+            </thead>
+            <tbody id="titlesBody"></tbody>
+          </table>
+        </div>
+      </div>
+      <!-- TAB 3: WSZYSCY GRACZE I CZAS BEZ HRABIEGO (EARL+) -->
+      <div id="players-priority" class="tab-content">
+        <div class="section-top">
+          <h2>👑 Players Without Earl+ Title (Priority Queue)</h2>
+          <input
+            type="text"
+            id="playersSearch"
+            class="search-bar"
+            placeholder="🔍 Search player or alliance..."
+          />
+        </div>
+        <div class="table-wrapper">
+          <table id="playersTable">
+            <thead>
+              <tr>
+                <th>Rank</th>
+                <th>Player Name</th>
+                <th>Alliance</th>
+                <th>Last Earl+ Title</th>
+                <th>Last Earl+ Date</th>
+                <th>Days Without Earl+</th>
+              </tr>
+            </thead>
+            <tbody id="playersBody"></tbody>
+          </table>
+        </div>
+      </div>
+      <!-- TAB 4: ALLIANCE ROTATION -->
+      <div id="alliance-rotation" class="tab-content">
+        <div class="section-top">
+          <h2>🔄 Alliance MVP Rotation</h2>
+        </div>
+        <div class="table-wrapper">
+          <table>
+            <thead>
+              <tr>
+                <th>Team Event</th>
+                <th>Full Rotation Order</th>
+                <th>Current Turn</th>
+                <th>Next in Line</th>
+                <th>Last MVP Winner</th>
+              </tr>
+            </thead>
+            <tbody id="rotationBody"></tbody>
+          </table>
+        </div>
+        <div class="section-top">
+          <h2>🏆 Alliance MVP History (Earl+ vs No Title)</h2>
+        </div>
+        <div class="table-wrapper">
+          <table>
+            <thead>
+              <tr>
+                <th>Player Name</th>
+                <th>Alliance</th>
+                <th>MVP + Earl+ Title</th>
+                <th>MVP (No Earl+ Title)</th>
+                <th>Total MVPs</th>
+              </tr>
+            </thead>
+            <tbody id="mvpStatsBody"></tbody>
+          </table>
+        </div>
+      </div>
+    </div>
+  </body>
+</html>

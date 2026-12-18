@@ -1,0 +1,482 @@
+/* plus-jakarta-sans-regular - latin */
+@font-face {
+  font-display: swap; /* Check https://developer.mozilla.org/en-US/docs/Web/CSS/@font-face/font-display for other options. */
+  font-family: "Plus Jakarta Sans";
+  font-style: normal;
+  font-weight: 400;
+  src: url("./fonts/plus-jakarta-sans-v12-latin-regular.woff2") format("woff2"); /* Chrome 36+, Opera 23+, Firefox 39+, Safari 12+, iOS 10+ */
+}
+/* plus-jakarta-sans-600 - latin */
+@font-face {
+  font-display: swap; /* Check https://developer.mozilla.org/en-US/docs/Web/CSS/@font-face/font-display for other options. */
+  font-family: "Plus Jakarta Sans";
+  font-style: normal;
+  font-weight: 600;
+  src: url("./fonts/plus-jakarta-sans-v12-latin-600.woff2") format("woff2"); /* Chrome 36+, Opera 23+, Firefox 39+, Safari 12+, iOS 10+ */
+}
+/* plus-jakarta-sans-700 - latin */
+@font-face {
+  font-display: swap; /* Check https://developer.mozilla.org/en-US/docs/Web/CSS/@font-face/font-display for other options. */
+  font-family: "Plus Jakarta Sans";
+  font-style: normal;
+  font-weight: 700;
+  src: url("./fonts/plus-jakarta-sans-v12-latin-700.woff2") format("woff2"); /* Chrome 36+, Opera 23+, Firefox 39+, Safari 12+, iOS 10+ */
+}
+/* cinzel-regular - latin */
+@font-face {
+  font-display: swap; /* Check https://developer.mozilla.org/en-US/docs/Web/CSS/@font-face/font-display for other options. */
+  font-family: "Cinzel";
+  font-style: normal;
+  font-weight: 400;
+  src: url("./fonts/cinzel-v26-latin-regular.woff2") format("woff2"); /* Chrome 36+, Opera 23+, Firefox 39+, Safari 12+, iOS 10+ */
+}
+/* cinzel-700 - latin */
+@font-face {
+  font-display: swap; /* Check https://developer.mozilla.org/en-US/docs/Web/CSS/@font-face/font-display for other options. */
+  font-family: "Cinzel";
+  font-style: normal;
+  font-weight: 700;
+  src: url("./fonts/cinzel-v26-latin-700.woff2") format("woff2"); /* Chrome 36+, Opera 23+, Firefox 39+, Safari 12+, iOS 10+ */
+}
+
+:root {
+  /* Ciepłe tła w stylu królewskiego pergaminu i stołu rady */
+  --bg: #efe8d8; /* Ciepły piaskowy / stary pergamin na tło strony */
+  --surface: #fcfaf5; /* Jasny kremowy pergamin na karty i tabele */
+  --text: #291d18; /* Głęboki ciemny brąz/sepia zamiast zimnej czerni */
+  --muted: #786657; /* Ciepły brązowo-szary na opisy i nagłówki kolumn */
+  --border: #dfd3be; /* Ciepła ramka w kolorze kości słoniowej */
+
+  /* Główne barwy King's Choice: Królewski Karmazyn i Antyczne Złoto */
+  --primary: #7f1d1d; /* Królewski burgund / karmazyn (aktywne przyciski, tytuł) */
+  --accent: #b45309; /* Antyczne złoto / bursztyn (akcenty i ramki) */
+
+  /* Ocieplone plakietki statusów (Badges) */
+  --red-bg: #fee2e2;
+  --red-text: #991b1b;
+  --green-bg: #dcfce7;
+  --green-text: #166534;
+  --blue-bg: #e0e7ff;
+  --blue-text: #3730a3;
+  --yellow-bg: #fef3c7;
+  --yellow-text: #92400e;
+}
+
+* {
+  padding: 0;
+  margin: 0;
+  box-sizing: border-box;
+  font-family:
+    "Plus Jakarta Sans",
+    -apple-system,
+    BlinkMacSystemFont,
+    sans-serif;
+}
+body,
+table,
+td,
+th,
+strong {
+  font-family:
+    "Plus Jakarta Sans",
+    -apple-system,
+    BlinkMacSystemFont,
+    "Segoe UI",
+    sans-serif;
+  letter-spacing: 0.01em; /* Delikatny oddech między literami */
+  word-spacing: 0.05em; /* Wyraźniejsza spacja między słowami */
+}
+
+html {
+  scrollbar-gutter: stable;
+}
+
+body {
+  background: var(--bg);
+  color: var(--text);
+  padding: 20px 12px;
+}
+
+.container {
+  max-width: 1050px;
+  margin: 0 auto;
+}
+
+.header {
+  padding: 18px 24px;
+  display: flex;
+  align-items: center;
+  background: var(--surface);
+  border: 1px solid var(--border);
+  border-radius: 12px;
+  margin-bottom: 20px;
+  box-shadow: 0 1px 3px rgba(0, 0, 0, 0.05);
+  border-top: 4px solid var(--accent);
+  box-shadow: 0 4px 12px rgba(41, 29, 24, 0.08);
+}
+.header-img {
+  margin-right: 10px;
+}
+.header-title {
+  font-size: 1.35rem;
+  color: var(--primary);
+  display: flex;
+  align-items: center;
+  gap: 10px;
+}
+/* Królewska, szeryfowa czcionka dla tytułu aplikacji i nagłówków sekcji */
+.header-title,
+.section-top h2 {
+  font-family: "Cinzel", Georgia, serif;
+  letter-spacing: 0.4px;
+}
+
+/* Wyrównuje wszystkie cyfry (daty, liczniki dni, rangi) do identycznej szerokości w kolumnach! */
+td {
+  font-variant-numeric: tabular-nums;
+}
+.nav-tabs {
+  display: flex;
+  gap: 8px;
+  margin-bottom: 18px;
+  overflow-x: auto;
+  padding-bottom: 4px;
+}
+.nav-btn {
+  background: var(--surface);
+  border: 1px solid var(--border);
+  color: var(--muted);
+  padding: 10px 18px;
+  border-radius: 8px;
+  font-weight: 600;
+  font-size: 0.9rem;
+  cursor: pointer;
+  white-space: nowrap;
+  transition: 0.15s;
+  display: inline-flex; /* Ustawia ikonę i tekst obok siebie w jednym wierszu */
+  align-items: center; /* Centruje ikonę i tekst idealnie w pionie */
+  justify-content: center; /* Centruje całość w poziomie (szczególnie przydatne na telefonie) */
+  gap: 8px; /* Równy odstęp między ikoną a napisem */
+}
+.nav-btn:hover {
+  border-color: var(--primary);
+  color: var(--primary);
+}
+.nav-btn.active {
+  background: var(--primary);
+  color: #fff;
+  border-color: var(--primary);
+}
+
+/* Sekcje i Tabele */
+.tab-content {
+  display: none;
+  background: var(--surface);
+  border: 1px solid var(--border);
+  border-radius: 12px;
+  padding: 20px;
+  box-shadow: 0 1px 3px rgba(41, 29, 24, 0.07);
+}
+.tab-content.active {
+  display: block;
+}
+.section-top {
+  display: flex;
+  flex-wrap: wrap;
+  justify-content: space-between;
+  align-items: center;
+  gap: 10px;
+  margin-bottom: 16px;
+}
+.section-top h2 {
+  font-size: 1.1rem;
+  color: var(--text);
+}
+.search-bar {
+  padding: 8px 12px;
+  border: 1px solid var(--border);
+  border-radius: 8px;
+  font-size: 0.85rem;
+  width: 250px;
+}
+
+.table-wrapper {
+  max-height: 60vh; /* Tabela zajmuje maksymalnie 60% wysokości ekranu */
+  overflow-y: auto; /* Wewnątrz tabeli pojawia się wygodny pionowy suwak */
+  border: 1px solid var(--border);
+  border-radius: 8px;
+}
+table {
+  width: 100%;
+  border-collapse: collapse;
+  font-size: 0.88rem;
+  text-align: left;
+}
+th {
+  background: #f4ede0;
+  color: var(--muted);
+  font-weight: 700;
+  text-transform: uppercase;
+  font-size: 0.75rem;
+  letter-spacing: 0.5px;
+  padding: 12px 14px;
+  border-bottom: 2px solid var(--border);
+  white-space: nowrap;
+  position: sticky; /* Nagłówek kolumn zostaje na górze podczas przewijania */
+  top: 0;
+  z-index: 2;
+}
+td {
+  padding: 12px 14px;
+  border-bottom: 1px solid var(--border);
+  vertical-align: middle;
+}
+tr:hover td {
+  background: #f4ede0;
+}
+
+/* Plakietki (Badges) */
+.pill {
+  display: inline-block;
+  padding: 4px 10px;
+  border-radius: 999px;
+  font-size: 0.75rem;
+  font-weight: 700;
+  white-space: nowrap;
+}
+.pill-red {
+  background: var(--red-bg);
+  color: var(--red-text);
+}
+.pill-green {
+  background: var(--green-bg);
+  color: var(--green-text);
+}
+.pill-blue {
+  background: var(--blue-bg);
+  color: var(--blue-text);
+}
+.pill-yellow {
+  background: var(--yellow-bg);
+  color: var(--yellow-text);
+}
+
+.btn-small {
+  background: #f1f5f9;
+  border: 1px solid #cbd5e1;
+  padding: 5px 10px;
+  border-radius: 6px;
+  font-size: 0.78rem;
+  font-weight: 600;
+  cursor: pointer;
+}
+.btn-small:hover {
+  background: var(--primary);
+  color: #fff;
+  border-color: var(--primary);
+}
+
+/* ==========================================
+   RESPONSYWNOŚĆ NA TELEFONY (Mobile First UX)
+   ========================================== */
+@media (max-width: 768px) {
+  body {
+    padding: 12px 8px;
+  }
+  .header {
+    padding: 14px 16px;
+    margin-bottom: 14px;
+  }
+
+  .header-title {
+    font-size: 1.15rem;
+  }
+
+  /* Przyciski nawigacji rozciągają się równo lub wygodnie przewijają */
+  .nav-tabs {
+    display: grid;
+    grid-template-columns: repeat(2, 1fr); /* 2 równe kolumny (układ 2x2) */
+    gap: 8px;
+    overflow-x: visible; /* Wyłączamy poziomy suwak */
+    padding-bottom: 0;
+  }
+
+  .nav-btn {
+    width: 100%;
+    padding: 10px 8px;
+    font-size: 0.82rem;
+    justify-content: center;
+    white-space: normal; /* Pozwala zawinąć tekst, gdyby ekran był bardzo wąski (np. 320px) */
+    text-align: center;
+  }
+  .nav-btn img {
+    width: 18px;
+    height: 18px;
+  }
+
+  .tab-content {
+    padding: 14px;
+  }
+
+  .search-bar {
+    width: 100%; /* Wyszukiwarka na całą szerokość ekranu telefonu */
+    font-size: 16px; /* Zapobiega automatycznemu przybliżaniu ekranu na iPhone przy kliknięciu w input! */
+  }
+
+  /* Ukrywamy poziomy nagłówek tabeli na telefonie */
+  table thead {
+    display: none;
+  }
+
+  /* Zamieniamy każdy wiersz <tr> w czytelną kartę */
+  table,
+  tbody,
+  tr,
+  td {
+    display: block;
+    width: 100%;
+  }
+  tr {
+    cursor: pointer;
+    position: relative;
+  }
+
+  /* Domyślnie ukrywamy szczegółowe komórki na telefonie */
+  tr:not(.expanded) td:not(.card-main):not(.card-status) {
+    display: none;
+  }
+
+  /* Główna komórka (Nick) i status są zawsze widoczne */
+  td.card-main {
+    border-bottom: none;
+    font-size: 0.95rem;
+  }
+
+  /* Gdy karta jest rozwinięta (.expanded), przywracamy kreskę pod nickiem */
+  tr.expanded td.card-main {
+    border-bottom: 1px solid var(--border);
+  }
+
+  /* Ukrywamy etykietę data-label przy nicku, żeby nie dublować napisu "Player Name:" */
+  td.card-main::before {
+    display: none;
+  }
+
+  tr {
+    background: #f8fafc;
+    border: 1px solid var(--border);
+    border-radius: 10px;
+    margin-bottom: 12px;
+    padding: 6px 12px;
+  }
+  /* Układamy nick i status w jednej linii obok siebie na zwiniętej karcie */
+  tr:not(.expanded) {
+    display: flex;
+    justify-content: space-between;
+    align-items: center;
+    gap: 12px;
+    padding: 12px 14px;
+  }
+
+  /* Resetujemy width: 100%, żeby komórki nie rozpychały się na siebie! */
+  tr:not(.expanded) td.card-main,
+  tr:not(.expanded) td.card-status {
+    width: auto;
+    border-bottom: none;
+    padding: 0;
+  }
+
+  /* Lewa strona (Nazwa wydarzenia / Nick): zajmuje wolną przestrzeń i nie zawija się brzydko */
+  tr:not(.expanded) td.card-main {
+    flex: 1;
+    min-width: 0;
+    text-align: left;
+  }
+
+  /* Prawa strona (Plakietka Ongoing / YES / Never): nigdy się nie zgniata i trzyma prawą krawędź */
+  tr:not(.expanded) td.card-status {
+    flex-shrink: 0;
+    justify-content: flex-end;
+  }
+
+  tr:not(.expanded) td.card-status::before {
+    display: none;
+  }
+
+  /* Strzałka rozwijania obok nicku */
+  td.card-main strong::after {
+    content: " ▾";
+    color: var(--muted);
+    font-size: 0.85rem;
+  }
+
+  tr.expanded td.card-main strong::after {
+    content: " ▴";
+  }
+  tr.expanded {
+    padding: 12px 14px;
+  }
+
+  tr.expanded td {
+    padding: 9px 0;
+  }
+
+  tr.expanded td.card-main {
+    padding-top: 0;
+    padding-bottom: 10px;
+  }
+
+  tr.expanded td:last-child {
+    padding-bottom: 0;
+  }
+
+  /* Każda komórka to linijka: Nazwa kolumny po lewej | Wartość po prawej */
+  td {
+    display: flex;
+    justify-content: space-between;
+    align-items: center;
+    text-align: right;
+    padding: 8px 0;
+    border-bottom: 1px solid var(--border);
+    gap: 12px;
+  }
+
+  td:last-child {
+    border-bottom: none;
+  }
+
+  /* Pobieramy nazwę kolumny z atrybutu data-label w HTML */
+  td::before {
+    content: attr(data-label);
+    font-weight: 700;
+    font-size: 0.72rem;
+    text-transform: uppercase;
+    color: var(--muted);
+    text-align: left;
+    flex-shrink: 0;
+  }
+  .table-wrapper {
+    border: none;
+    max-height: none; /* Na telefonie lepiej przewijać całą stronę niż mały okienkowy suwak */
+    overflow: visible;
+  }
+
+  /* 2. Wymuszamy, aby tabela traktowała wiersze jak pełnoprawne bloki z paddingiem */
+  table {
+    border-collapse: separate;
+    border-spacing: 0;
+  }
+
+  /* 3. Wyraźny oddech wewnątrz rozwiniętej karty */
+  tr.expanded {
+    display: block;
+    padding: 14px 16px;
+    background: #f4ede0;
+    border: 1px solid var(--border);
+    border-radius: 10px;
+  }
+
+  tr.expanded td {
+    padding: 8px 4px;
+  }
+}
