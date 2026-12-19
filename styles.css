@@ -96,6 +96,11 @@ body {
   color: var(--text);
   padding: 20px 12px;
 }
+.section-divider {
+  margin-top: 36px;
+  padding-top: 24px;
+  border-top: 1px solid var(--border);
+}
 
 .container {
   max-width: 1050px;
