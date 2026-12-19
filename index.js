@@ -114,7 +114,7 @@ if (playersSearchInput) {
 }
 function getCategoryBadgeClass(category) {
   if (category.includes("Call-out")) return "pill-red";
-  if (category.includes("Open")) return "pill-yellow";
+  if (category.includes("Open")) return "pill-green";
   return "pill-blue";
 }
 
