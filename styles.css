@@ -192,6 +192,17 @@ td {
   font-size: 1.1rem;
   color: var(--text);
 }
+.section-top h2 {
+  display: flex;
+  align-items: center;
+  gap: 10px;
+  font-size: 1.1rem;
+  color: var(--text);
+}
+
+.section-top h2 img {
+  flex-shrink: 0; /* Chroni ikonę przed ściśnięciem, gdy tytuł zajmuje 2 linijki na telefonie */
+}
 .search-bar {
   padding: 8px 12px;
   border: 1px solid var(--border);
