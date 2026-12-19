@@ -126,7 +126,10 @@ function createEventRow({
   status,
 }) {
   const badgeClass = getCategoryBadgeClass(category);
-  const statusClass = status === "Ongoing" ? "pill-green" : "pill-blue";
+  let statusClass = "pill-blue"; // Domyślnie dla "Upcoming"
+  if (status === "Ongoing") statusClass = "pill-green";
+  if (status === "Finished") statusClass = "pill-red";
+
   const candidateLabel = status === "Finished" ? "Winner" : "Candidate(s)";
 
   return `
