@@ -127,13 +127,14 @@ function createEventRow({
 }) {
   const badgeClass = getCategoryBadgeClass(category);
   const statusClass = status === "Ongoing" ? "pill-green" : "pill-blue";
+  const candidateLabel = status === "Finished" ? "Winner" : "Candidate(s)";
 
   return `
     <tr>
       <td data-label="Date">${date_window}</td>
       <td data-label="Event" class="card-main"><strong>${name}</strong></td>
       <td data-label="Category"><span class="pill ${badgeClass}">${category}</span></td>
-      <td data-label="Winner">${nominated_candidates}</td>
+      <td data-label="${candidateLabel}">${nominated_candidates}</td>
       <td data-label="Status" class="card-status"><span class="pill ${statusClass}">${status}</span></td>
     </tr>
   `;
