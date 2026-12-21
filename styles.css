@@ -360,6 +360,26 @@ td {
     margin-bottom: 10px;
     cursor: pointer;
   }
+  tr.row-ongoing {
+    border-left: 5px solid #16a34a; /* Żywa zieleń – trwa teraz */
+  }
+
+  tr.row-upcoming {
+    border-left: 5px solid #2563eb; /* Królewski błękit – nadchodzi */
+  }
+
+  tr.row-finished {
+    border-left: 5px solid #dc2626; /* Czerwień – zakończone */
+    opacity: 0.72; /* Lekkie przygaszenie zakończonych wydarzeń, żeby nie odwracały uwagi */
+  }
+
+  /* Gdy gracz kliknie i rozwinie dowolną kartę – przywracamy pełną ostrość i złote obramowanie */
+  tr.expanded {
+    opacity: 1;
+    border-color: var(--accent);
+    background: #fcfaf5;
+    box-shadow: 0 4px 12px rgba(180, 83, 9, 0.12);
+  }
 
   /* Zwinięta karta: tytuł po lewej, plakietka po prawej */
   tr:not(.expanded) {

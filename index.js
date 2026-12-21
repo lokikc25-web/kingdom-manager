@@ -126,14 +126,24 @@ function createEventRow({
   status,
 }) {
   const badgeClass = getCategoryBadgeClass(category);
-  let statusClass = "pill-blue"; // Domyślnie dla "Upcoming"
-  if (status === "Ongoing") statusClass = "pill-green";
-  if (status === "Finished") statusClass = "pill-red";
+  const normalizedStatus = status.toLowerCase();
 
-  const candidateLabel = status === "Finished" ? "Winner" : "Candidate(s)";
+  let statusClass = "pill-blue";
+  let rowStateClass = "row-upcoming"; // Domyślny niebieski pasek
+
+  if (normalizedStatus === "ongoing") {
+    statusClass = "pill-green";
+    rowStateClass = "row-ongoing"; // Zielony pasek
+  } else if (normalizedStatus === "finished") {
+    statusClass = "pill-red";
+    rowStateClass = "row-finished"; // Czerwony pasek + przygaszenie
+  }
+
+  const candidateLabel =
+    normalizedStatus === "finished" ? "Winner" : "Candidate(s)";
 
   return `
-    <tr>
+    <tr class="${rowStateClass}">
       <td data-label="Date">${date_window}</td>
       <td data-label="Event" class="card-main"><strong>${name}</strong></td>
       <td data-label="Category"><span class="pill ${badgeClass}">${category}</span></td>
