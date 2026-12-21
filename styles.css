@@ -362,6 +362,11 @@ td {
   background: var(--yellow-bg);
   color: var(--yellow-text);
 }
+tr.row-finished td {
+  background-color: #ece4d3;
+  color: var(--muted);
+  opacity: 0.72;
+}
 
 /* ==========================================
    RESPONSYWNOŚĆ NA TELEFONY (Mobile First UX)
@@ -370,11 +375,26 @@ td {
   body {
     padding: 12px 8px;
   }
+  tr.row-finished {
+    background-color: #e6dcc8; /* Ciemniejszy pergamin na całej karcie */
+    border-left: 5px solid #dc2626;
+    opacity: 0.72;
+  }
 
-  /* .header {
-    padding: 14px 16px;
-    margin-bottom: 14px;
-  } */
+  tr.row-finished td {
+    background-color: transparent; /* Zero wewnętrznych prostokątów! */
+    color: var(--muted);
+  }
+
+  /* Po kliknięciu i rozwinięciu karty na telefonie rozjaśniamy całość dla wygody czytania */
+  tr.row-finished.expanded {
+    background-color: #fcfaf5;
+    opacity: 1;
+  }
+
+  tr.row-finished.expanded td {
+    color: var(--text);
+  }
 
   .header-title {
     font-size: 1.15rem;
