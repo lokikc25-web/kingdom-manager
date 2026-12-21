@@ -1,42 +1,45 @@
-/* plus-jakarta-sans-regular - latin */
+/* plus-jakarta-sans-regular - latin_latin-ext */
 @font-face {
-  font-display: swap;
+  font-display: swap; /* Check https://developer.mozilla.org/en-US/docs/Web/CSS/@font-face/font-display for other options. */
   font-family: "Plus Jakarta Sans";
   font-style: normal;
   font-weight: 400;
-  src: url("./fonts/plus-jakarta-sans-v12-latin-regular.woff2") format("woff2");
+  src: url("./fonts/plus-jakarta-sans-v12-latin_latin-ext-regular.woff2")
+    format("woff2"); /* Chrome 36+, Opera 23+, Firefox 39+, Safari 12+, iOS 10+ */
 }
-/* plus-jakarta-sans-600 - latin */
+/* plus-jakarta-sans-600 - latin_latin-ext */
 @font-face {
-  font-display: swap;
+  font-display: swap; /* Check https://developer.mozilla.org/en-US/docs/Web/CSS/@font-face/font-display for other options. */
   font-family: "Plus Jakarta Sans";
   font-style: normal;
   font-weight: 600;
-  src: url("./fonts/plus-jakarta-sans-v12-latin-600.woff2") format("woff2");
+  src: url("./fonts/plus-jakarta-sans-v12-latin_latin-ext-600.woff2")
+    format("woff2"); /* Chrome 36+, Opera 23+, Firefox 39+, Safari 12+, iOS 10+ */
 }
-/* plus-jakarta-sans-700 - latin */
+/* plus-jakarta-sans-700 - latin_latin-ext */
 @font-face {
-  font-display: swap;
+  font-display: swap; /* Check https://developer.mozilla.org/en-US/docs/Web/CSS/@font-face/font-display for other options. */
   font-family: "Plus Jakarta Sans";
   font-style: normal;
   font-weight: 700;
-  src: url("./fonts/plus-jakarta-sans-v12-latin-700.woff2") format("woff2");
+  src: url("./fonts/plus-jakarta-sans-v12-latin_latin-ext-700.woff2")
+    format("woff2"); /* Chrome 36+, Opera 23+, Firefox 39+, Safari 12+, iOS 10+ */
 }
-/* cinzel-regular - latin */
+/* cinzel-regular - latin_latin-ext */
 @font-face {
-  font-display: swap;
+  font-display: swap; /* Check https://developer.mozilla.org/en-US/docs/Web/CSS/@font-face/font-display for other options. */
   font-family: "Cinzel";
   font-style: normal;
   font-weight: 400;
-  src: url("./fonts/cinzel-v26-latin-regular.woff2") format("woff2");
+  src: url("./fonts/cinzel-v26-latin_latin-ext-regular.woff2") format("woff2"); /* Chrome 36+, Opera 23+, Firefox 39+, Safari 12+, iOS 10+ */
 }
-/* cinzel-700 - latin */
+/* cinzel-700 - latin_latin-ext */
 @font-face {
-  font-display: swap;
+  font-display: swap; /* Check https://developer.mozilla.org/en-US/docs/Web/CSS/@font-face/font-display for other options. */
   font-family: "Cinzel";
   font-style: normal;
   font-weight: 700;
-  src: url("./fonts/cinzel-v26-latin-700.woff2") format("woff2");
+  src: url("./fonts/cinzel-v26-latin_latin-ext-700.woff2") format("woff2"); /* Chrome 36+, Opera 23+, Firefox 39+, Safari 12+, iOS 10+ */
 }
 
 :root {

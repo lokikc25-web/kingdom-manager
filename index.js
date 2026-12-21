@@ -73,8 +73,6 @@ function updateHeaderStats() {
 // Uruchamiamy zegar od razu przy starcie strony
 startUtcClock();
 
-loadKingdomData();
-
 // 2. Pobieranie wszystkich 4 tabel/widoków jednocześnie przy starcie aplikacji
 async function loadKingdomData() {
   try {
@@ -206,9 +204,9 @@ function createTitleRow({
     : `<span class="pill pill-red">NO (${days_left}d left)</span>`;
 
   return `
-    <tr>
+    <tr class="${is_eligible ? "row-ongoing" : ""}">
      <td data-label="Player Name" class="card-main"><strong>${player_name}</strong></td>
-      <td data-label="Alliance">[ ${alliance} ]</td>
+      <td data-label="Alliance">[${alliance}]</td>
       <td data-label="Current / Last Title">${title}</td>
       <td data-label="Won In Event">${won_in_event || "—"}</td>
       <td data-label="Date Activated">${date_won}</td>
