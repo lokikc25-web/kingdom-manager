@@ -37,6 +37,42 @@ let earlWaitlist = [];
 let allianceRotation = [];
 let allianceMvpStats = [];
 
+function startUtcClock() {
+  const clockEl = document.getElementById("utcClock");
+  if (!clockEl) return;
+
+  const updateClock = () => {
+    const now = new Date();
+    // Wyciągamy czysty czas UTC (standardowy czas w King's Choice na serwerach EU/NA)
+    const utcTime = now.toISOString().slice(11, 19);
+    clockEl.textContent = utcTime;
+  };
+
+  updateClock();
+  setInterval(updateClock, 1000);
+}
+
+// 2. Aktualizacja 3 kafelków w nagłówku na podstawie danych pobranych z Supabase
+function updateHeaderStats() {
+  const activeEventsCount = weeklyEvents.filter(
+    (ev) => ev.status.toLowerCase() === "ongoing",
+  ).length;
+
+  const eligibleCount = activeTitles.filter((t) => t.is_eligible).length;
+
+  // Pierwsza osoba z góry kolejki Earl+ Waitlist (najwyższy priorytet)
+  const nextPriorityPlayer = earlWaitlist[0]
+    ? `[${earlWaitlist[0].alliance}] ${earlWaitlist[0].player_name}`
+    : "—";
+
+  document.getElementById("statActiveEvents").textContent = activeEventsCount;
+  document.getElementById("statEligiblePlayers").textContent = eligibleCount;
+  document.getElementById("statNextEarl").textContent = nextPriorityPlayer;
+}
+
+// Uruchamiamy zegar od razu przy starcie strony
+startUtcClock();
+
 loadKingdomData();
 
 // 2. Pobieranie wszystkich 4 tabel/widoków jednocześnie przy starcie aplikacji
@@ -73,6 +109,7 @@ async function loadKingdomData() {
 
     // Wyświetlamy zakładkę zapisaną w URL (#hash) lub domyślną pierwszą
     const initialTab = window.location.hash.replace("#", "") || "current-week";
+    updateHeaderStats(); // Aktualizacja kafelków w nagłówku po pobraniu danych
     navigate(initialTab);
   } catch (error) {
     console.error("Błąd pobierania danych z Supabase:", error.message);
@@ -183,6 +220,12 @@ function createTitleRow({
 }
 function createPlayerRow(player, index) {
   // UWAGA NA PODKREŚLNIKI (_) – muszą być identyczne jak kolumny w widoku SQL!
+  const tierBadges = {
+    1: `<span class="pill pill-green">Tier 1 (Core)</span>`,
+    2: `<span class="pill pill-blue">Tier 2 (Active)</span>`,
+    3: `<span class="pill pill-yellow">Tier 3 (Casual)</span>`,
+  };
+  const tierBadge = tierBadges[player.priority_tier] || tierBadges[2];
   const {
     player_name,
     alliance,
@@ -211,6 +254,7 @@ function createPlayerRow(player, index) {
       <td data-label="Last Earl+ Title">${last_earl_title || "None"}</td>
       <td data-label="Last Earl+ Date">${last_earl_date || "—"}</td>
      <td data-label="Days Without Earl+" class="card-status">${statusBadge}</td>
+     <td data-label="Activity Tier">${tierBadge}</td>
     </tr>
   `;
 }

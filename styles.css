@@ -98,7 +98,7 @@ tr:focus-visible,
   margin: 0 auto;
 }
 
-.header {
+/* .header {
   padding: 18px 24px;
   display: flex;
   align-items: center;
@@ -108,18 +108,95 @@ tr:focus-visible,
   border-radius: 12px;
   margin-bottom: 20px;
   box-shadow: 0 4px 12px rgba(41, 29, 24, 0.08);
-}
+} */
 
 .header-img {
   margin-right: 10px;
 }
 
-.header-title {
+/* .header-title {
   font-size: 1.35rem;
   color: var(--primary);
   display: flex;
   align-items: center;
   gap: 10px;
+} */
+.header {
+  padding: 20px 24px;
+  background: linear-gradient(135deg, #450a0a 0%, #7f1d1d 100%);
+  border: 1px solid #991b1b;
+  border-top: 4px solid #f59e0b; /* Jasne królewskie złoto */
+  border-radius: 12px;
+  margin-bottom: 20px;
+  box-shadow: 0 8px 20px rgba(69, 10, 10, 0.22);
+  color: #fcfaf5;
+}
+
+.header-top {
+  display: flex;
+  justify-content: space-between;
+  align-items: center;
+  flex-wrap: wrap;
+  gap: 12px;
+  margin-bottom: 16px;
+}
+
+.header-title {
+  font-family: "Cinzel", Georgia, serif;
+  font-size: 1.45rem;
+  color: #fde68a; /* Jasny złoty odcień na ciemnym tle */
+  display: flex;
+  align-items: center;
+  gap: 10px;
+  letter-spacing: 0.5px;
+}
+
+/* Zegar serwera UTC */
+.server-clock {
+  background: rgba(0, 0, 0, 0.28);
+  border: 1px solid rgba(253, 230, 138, 0.35);
+  padding: 6px 12px;
+  border-radius: 8px;
+  font-size: 0.82rem;
+  color: #fef3c7;
+  display: inline-flex;
+  align-items: center;
+  gap: 6px;
+  font-variant-numeric: tabular-nums;
+}
+
+/* 3 kafelki statystyk */
+.kingdom-stats {
+  display: grid;
+  grid-template-columns: repeat(3, 1fr);
+  gap: 10px;
+}
+
+.stat-box {
+  background: rgba(255, 255, 255, 0.08);
+  border: 1px solid rgba(253, 230, 138, 0.2);
+  border-radius: 8px;
+  padding: 10px 14px;
+  display: flex;
+  flex-direction: column;
+  gap: 4px;
+}
+
+.stat-label {
+  font-size: 0.72rem;
+  text-transform: uppercase;
+  letter-spacing: 0.5px;
+  color: #fca5a5;
+  font-weight: 600;
+}
+
+.stat-value {
+  font-size: 1.05rem;
+  color: #fff;
+  font-weight: 700;
+  white-space: nowrap;
+  overflow: hidden;
+  text-overflow: ellipsis;
 }
 
 .header-title,
@@ -291,13 +368,38 @@ td {
     padding: 12px 8px;
   }
 
-  .header {
+  /* .header {
     padding: 14px 16px;
     margin-bottom: 14px;
-  }
+  } */
 
   .header-title {
     font-size: 1.15rem;
+  }
+  .header {
+    padding: 16px;
+  }
+
+  .header-top {
+    flex-direction: column;
+    align-items: flex-start;
+  }
+
+  .server-clock {
+    width: 100%;
+    justify-content: space-between;
+  }
+
+  .kingdom-stats {
+    grid-template-columns: 1fr; /* Na telefonie 3 kafelki układają się czysto jeden pod drugim (lub zostaw repeat(3, 1fr) dla kompaktowego paska) */
+    gap: 8px;
+  }
+
+  .stat-box {
+    flex-direction: row;
+    justify-content: space-between;
+    align-items: center;
+    padding: 8px 12px;
   }
 
   .nav-tabs {

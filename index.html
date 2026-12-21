@@ -10,7 +10,7 @@
   </head>
   <body>
     <div class="container">
-      <header class="header">
+      <!-- <header class="header">
         <img
           src="./images/kings-crown.svg"
           alt="kings crown"
@@ -19,6 +19,39 @@
           class="header-img"
         />
         <h1 class="header-title">Kingdom Manager</h1>
+      </header> -->
+      <header class="header">
+        <div class="header-top">
+          <h1 class="header-title">
+            <img
+              src="./images/kings-crown.svg"
+              alt="Kingdom Crown"
+              width="36"
+              height="36"
+            />
+            Kingdom Manager
+          </h1>
+          <div class="server-clock">
+            <span>🌐 Server Time (UTC):</span>
+            <strong id="utcClock">--:--:--</strong>
+          </div>
+        </div>
+
+        <!-- 3 kafelki szybkiego podsumowania serwera -->
+        <div class="kingdom-stats">
+          <div class="stat-box">
+            <span class="stat-label">Active Events</span>
+            <strong class="stat-value" id="statActiveEvents">0</strong>
+          </div>
+          <div class="stat-box">
+            <span class="stat-label">Eligible for Title</span>
+            <strong class="stat-value" id="statEligiblePlayers">0</strong>
+          </div>
+          <div class="stat-box">
+            <span class="stat-label">Next Earl+ Priority</span>
+            <strong class="stat-value" id="statNextEarl">—</strong>
+          </div>
+        </div>
       </header>
       <nav class="nav-tabs">
         <button class="nav-btn active" data-href="current-week">
@@ -118,6 +151,7 @@
                 <th>Last Earl+ Title</th>
                 <th>Last Earl+ Date</th>
                 <th>Days Without Earl+</th>
+                <th>Activity Tier</th>
               </tr>
             </thead>
             <tbody id="playersBody"></tbody>
