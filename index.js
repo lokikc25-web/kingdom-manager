@@ -19,8 +19,40 @@ const allianceRotationTab = document.getElementById("alliance-rotation");
 
 const titlesSearchInput = document.getElementById("titlesSearch");
 const playersSearchInput = document.getElementById("playersSearch");
+const allianceSelect = document.getElementById("allianceFilterSelect");
 
 const supabase = createClient(SUPABASE_URL, SUPABASE_ANON_KEY);
+
+function populateAllianceOptions() {
+  if (!allianceSelect) return;
+
+  // Wyciągamy unikalne tagi sojuszy z kolejki (np. ['RED', 'HOT', 'TOP'])
+  const alliances = [
+    ...new Set(earlWaitlist.map((p) => p.alliance).filter(Boolean)),
+  ].sort();
+
+  allianceSelect.innerHTML =
+    `<option value="ALL">ALL</option>` +
+    alliances.map((tag) => `<option value="${tag}">[${tag}]</option>`).join("");
+}
+function updateNextEarlCard() {
+  const selectedAlliance = allianceSelect ? allianceSelect.value : "ALL";
+
+  // Filtrujemy kolejkę (która jest już posortowana przez Supabase według Tieru i czasu oczekiwania!)
+  const candidates =
+    selectedAlliance === "ALL"
+      ? earlWaitlist
+      : earlWaitlist.filter((p) => p.alliance === selectedAlliance);
+
+  // Bierzemy pierwszą osobę, która NIE ma teraz aktywnego tytułu (days_without_earl > 0 lub null)
+  const nextPlayer = candidates.find(
+    (p) => p.days_without_earl === null || p.days_without_earl > 0,
+  );
+
+  document.getElementById("statNextEarl").textContent = nextPlayer
+    ? `[${nextPlayer.alliance}] ${nextPlayer.player_name}`
+    : "All have active titles";
+}
 
 document.addEventListener("click", (e) => {
   // Sprawdzamy, czy kliknięto wewnątrz wiersza <tr> w ciele tabeli <tbody>
@@ -53,6 +85,22 @@ function startUtcClock() {
 }
 
 // 2. Aktualizacja 3 kafelków w nagłówku na podstawie danych pobranych z Supabase
+// function updateHeaderStats() {
+//   const activeEventsCount = weeklyEvents.filter(
+//     (ev) => ev.status.toLowerCase() === "ongoing",
+//   ).length;
+
+//   const eligibleCount = activeTitles.filter((t) => t.is_eligible).length;
+
+//   // Pierwsza osoba z góry kolejki Earl+ Waitlist (najwyższy priorytet)
+//   const nextPriorityPlayer = earlWaitlist[0]
+//     ? `[${earlWaitlist[0].alliance}] ${earlWaitlist[0].player_name}`
+//     : "—";
+
+//   document.getElementById("statActiveEvents").textContent = activeEventsCount;
+//   document.getElementById("statEligiblePlayers").textContent = eligibleCount;
+//   document.getElementById("statNextEarl").textContent = nextPriorityPlayer;
+// }
 function updateHeaderStats() {
   const activeEventsCount = weeklyEvents.filter(
     (ev) => ev.status.toLowerCase() === "ongoing",
@@ -60,16 +108,16 @@ function updateHeaderStats() {
 
   const eligibleCount = activeTitles.filter((t) => t.is_eligible).length;
 
-  // Pierwsza osoba z góry kolejki Earl+ Waitlist (najwyższy priorytet)
-  const nextPriorityPlayer = earlWaitlist[0]
-    ? `[${earlWaitlist[0].alliance}] ${earlWaitlist[0].player_name}`
-    : "—";
-
   document.getElementById("statActiveEvents").textContent = activeEventsCount;
   document.getElementById("statEligiblePlayers").textContent = eligibleCount;
-  document.getElementById("statNextEarl").textContent = nextPriorityPlayer;
+
+  populateAllianceOptions();
+  updateNextEarlCard();
 }
 
+if (allianceSelect) {
+  allianceSelect.addEventListener("change", updateNextEarlCard);
+}
 // Uruchamiamy zegar od razu przy starcie strony
 startUtcClock();
 
