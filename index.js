@@ -147,10 +147,20 @@ if (playersSearchInput) {
     playersTabContainer.innerHTML = filtered.map(createPlayerRow).join("");
   });
 }
+
 function getCategoryBadgeClass(category) {
-  if (category.includes("Call-out")) return "pill-red";
-  if (category.includes("Open")) return "pill-green";
-  return "pill-blue";
+  const normalized = category.toLowerCase();
+
+  if (normalized.includes("cross-server") || normalized.includes("cs ")) {
+    return "pill-purple"; // Wydarzenia międzyserwerowe (np. "Cross-Server / Open")
+  }
+  if (normalized.includes("call-out")) {
+    return "pill-red"; // Zarezerwowane dla 1 kandydata
+  }
+  if (normalized.includes("open") || normalized.includes("server")) {
+    return "pill-green"; // Lokalne otwarte wydarzenia serwerowe
+  }
+  return "pill-blue"; // Domyślnie dla Alliance Rotation
 }
 
 function createEventRow({
@@ -180,7 +190,8 @@ function createEventRow({
   return `
     <tr class="${rowStateClass}">
       <td data-label="Date">${date_window}</td>
-      <td data-label="Event" class="card-main"><strong>${name}</strong></td>
+      <td data-label="Event" class="card-main"><strong>${name}</strong>  <span class="mobile-event-cat">${category}</span></td>
+    
       <td data-label="Category"><span class="pill ${badgeClass}">${category}</span></td>
       <td data-label="${candidateLabel}">${nominated_candidates}</td>
       <td data-label="Status" class="card-status"><span class="pill ${statusClass}">${status}</span></td>
