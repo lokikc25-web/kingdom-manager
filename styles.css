@@ -375,6 +375,65 @@ tr.row-finished td {
   color: var(--muted);
   opacity: 0.72;
 }
+.codes-grid {
+  display: grid;
+  grid-template-columns: repeat(auto-fill, minmax(280px, 1fr));
+  gap: 12px;
+}
+
+.code-card {
+  background: #f7f2e7;
+  border: 1px solid var(--border);
+  border-left: 5px solid var(--accent);
+  border-radius: 10px;
+  padding: 14px 16px;
+  display: flex;
+  justify-content: space-between;
+  align-items: center;
+  gap: 12px;
+}
+
+.code-info {
+  display: flex;
+  flex-direction: column;
+  gap: 4px;
+  min-width: 0;
+}
+
+.code-text {
+  font-family: ui-monospace, SFMono-Regular, Menlo, Monaco, Consolas, monospace;
+  font-size: 1.05rem;
+  font-weight: 800;
+  color: var(--primary);
+  letter-spacing: 0.8px;
+}
+
+.code-rewards {
+  font-size: 0.8rem;
+  color: var(--text);
+}
+
+.code-expiry {
+  font-size: 0.72rem;
+  color: var(--muted);
+}
+
+.copy-btn {
+  background: var(--primary);
+  color: #fff;
+  border: none;
+  border-radius: 8px;
+  padding: 8px 14px;
+  font-size: 0.8rem;
+  font-weight: 700;
+  cursor: pointer;
+  flex-shrink: 0;
+  transition: 0.15s;
+}
+
+.copy-btn.copied {
+  background: #16a34a; /* Zielone potwierdzenie po skopiowaniu */
+}
 
 /* ==========================================
    RESPONSYWNOŚĆ NA TELEFONY (Mobile First UX)
@@ -454,6 +513,9 @@ tr.row-finished td {
   .nav-btn img {
     width: 18px;
     height: 18px;
+  }
+  .nav-btn:last-child {
+    grid-column: span 2;
   }
 
   .tab-content {

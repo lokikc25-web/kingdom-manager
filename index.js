@@ -62,7 +62,9 @@ document.addEventListener("click", (e) => {
   // Przełączamy klasę .expanded na klikniętym wierszu
   row.classList.toggle("expanded");
 });
+const giftCodesList = document.getElementById("giftCodesList");
 
+let giftCodes = []; // nowa zmienna na górze pliku
 let weeklyEvents = [];
 let activeTitles = [];
 let earlWaitlist = [];
@@ -84,23 +86,6 @@ function startUtcClock() {
   setInterval(updateClock, 1000);
 }
 
-// 2. Aktualizacja 3 kafelków w nagłówku na podstawie danych pobranych z Supabase
-// function updateHeaderStats() {
-//   const activeEventsCount = weeklyEvents.filter(
-//     (ev) => ev.status.toLowerCase() === "ongoing",
-//   ).length;
-
-//   const eligibleCount = activeTitles.filter((t) => t.is_eligible).length;
-
-//   // Pierwsza osoba z góry kolejki Earl+ Waitlist (najwyższy priorytet)
-//   const nextPriorityPlayer = earlWaitlist[0]
-//     ? `[${earlWaitlist[0].alliance}] ${earlWaitlist[0].player_name}`
-//     : "—";
-
-//   document.getElementById("statActiveEvents").textContent = activeEventsCount;
-//   document.getElementById("statEligiblePlayers").textContent = eligibleCount;
-//   document.getElementById("statNextEarl").textContent = nextPriorityPlayer;
-// }
 function updateHeaderStats() {
   const activeEventsCount = weeklyEvents.filter(
     (ev) => ev.status.toLowerCase() === "ongoing",
@@ -124,7 +109,7 @@ startUtcClock();
 // 2. Pobieranie wszystkich 4 tabel/widoków jednocześnie przy starcie aplikacji
 async function loadKingdomData() {
   try {
-    const [eventsRes, titlesRes, waitlistRes, rotationRes, mvpRes] =
+    const [eventsRes, titlesRes, waitlistRes, rotationRes, mvpRes, codesRes] =
       await Promise.all([
         supabase
           .from("weekly_events")
@@ -137,25 +122,29 @@ async function loadKingdomData() {
           .select("*")
           .order("id", { ascending: true }),
         supabase.from("alliance_mvp_stats").select("*"),
+        supabase
+          .from("gift_codes")
+          .select("*")
+          .eq("is_active", true)
+          .order("created_at", { ascending: false }),
       ]);
 
-    // Sprawdzamy, czy żadne z 4 zapytań nie zwróciło błędu z bazy
     if (eventsRes.error) throw eventsRes.error;
     if (titlesRes.error) throw titlesRes.error;
     if (waitlistRes.error) throw waitlistRes.error;
     if (rotationRes.error) throw rotationRes.error;
     if (mvpRes.error) throw mvpRes.error;
+    if (codesRes.error) throw codesRes.error;
 
-    // Zapisujemy pobrane tablice obiektów do naszych zmiennych lokalnych
     weeklyEvents = eventsRes.data;
     activeTitles = titlesRes.data;
     earlWaitlist = waitlistRes.data;
     allianceRotation = rotationRes.data;
     allianceMvpStats = mvpRes.data;
+    giftCodes = codesRes.data;
 
-    // Wyświetlamy zakładkę zapisaną w URL (#hash) lub domyślną pierwszą
     const initialTab = window.location.hash.replace("#", "") || "current-week";
-    updateHeaderStats(); // Aktualizacja kafelków w nagłówku po pobraniu danych
+    updateHeaderStats();
     navigate(initialTab);
   } catch (error) {
     console.error("Błąd pobierania danych z Supabase:", error.message);
@@ -378,6 +367,12 @@ const tabRoutes = {
     mvpStatsBody.innerHTML = mvpHtml;
     renderTable(rotationTabContainer, rotationHtml, allianceRotationTab);
   },
+  "gift-codes": () => {
+    const html = giftCodes.length
+      ? giftCodes.map(createGiftCodeCard).join("")
+      : `<p style="color: var(--muted);">No active gift codes at the moment.</p>`;
+    renderTable(giftCodesList, html, document.getElementById("gift-codes"));
+  },
 };
 function navigate(href) {
   // 1. Podświetlamy właściwy przycisk po atrybucie data-href
@@ -399,5 +394,39 @@ navigationButtons.forEach((btn) => {
   });
 });
 
-// const initialTab = window.location.hash.replace("#", "") || "current-week";
-// navigate(initialTab);
+function createGiftCodeCard({ code, rewards, expires_at }) {
+  const expiryText = expires_at
+    ? `Valid until: ${expires_at}`
+    : "No expiration date";
+  return `
+    <div class="code-card">
+      <div class="code-info">
+        <span class="code-text">${code}</span>
+        <span class="code-rewards">${rewards}</span>
+        <span class="code-expiry">${expiryText}</span>
+      </div>
+      <button class="copy-btn" data-copy-code="${code}">Copy</button>
+    </div>
+  `;
+}
+
+// Obsługa kopiowania do schowka jednym kliknięciem
+document.addEventListener("click", async (e) => {
+  const copyBtn = e.target.closest(".copy-btn");
+  if (!copyBtn) return;
+
+  const codeToCopy = copyBtn.dataset.copyCode;
+  try {
+    await navigator.clipboard.writeText(codeToCopy);
+    const originalText = copyBtn.textContent;
+    copyBtn.textContent = "Copied! ✓";
+    copyBtn.classList.add("copied");
+
+    setTimeout(() => {
+      copyBtn.textContent = originalText;
+      copyBtn.classList.remove("copied");
+    }, 2000);
+  } catch (err) {
+    console.error("Nie udało się skopiować kodu:", err);
+  }
+});
